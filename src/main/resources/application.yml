@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: warehouse-monitoring
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: admin
+    password: 12345
+    stream:
+      host: localhost
+      port: 5552
+      username: admin
+      password: 12345
+
+warehouse:
+  warehouse-id: "Odessa-West"
+  ports: [3344, 3355]
+
+stream:
+  name: sensor-data-stream
+  storing-days: 3
+
+central-monitoring:
+  sensors:
+    - id: t1
+      threshold: 35
+    - id: h1
+      threshold: 50
+  consumer:
+    name: central-monitoring-consumer
+    offset-strategy: stored
+    flush-interval-seconds: 5
+    message-interval-count: 1000
